@@ -19,7 +19,7 @@ Some of the links are from our partners. We might earn a commission if you click
 
 ## Use them somewhere else
 
-Nothing here is tied to RunPod. Each folder has the start command and a `template.json` with the image, the settings, the port and the disk sizes, so you can make the same template on another cloud, or run it with Docker:
+The Open WebUI and InvokeAI templates are not tied to RunPod, and the ComfyUI ones build on RunPod's public image. Each folder has the start command and a `.json` file with the image, the settings, the port and the disk sizes, so you can make the same template on another cloud, or run it with Docker:
 
 ```bash
 docker run --gpus all -p 8080:8080 -v openwebui:/workspace \
