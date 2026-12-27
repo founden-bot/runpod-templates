@@ -22,5 +22,6 @@ Give the volume room for all of the files and about 40 GB more, since ComfyUI it
 ## Good to know
 
 - `COMFYUI_PASSWORD` and `FILEBROWSER_PASSWORD` need 12 characters or more. RunPod's image does not start ComfyUI with a shorter one.
+- Set the container's entrypoint to `bash -c`, as the `.json` files do. RunPod's image has an entrypoint of its own that ignores the start command, and ComfyUI would open without your models.
 - The models are on the volume, in `/workspace/models`. A Pod you stop and start again does not download them twice.
 - A download that breaks off is tried six times. If a file still does not come, ComfyUI starts without it, and the log says which one.
