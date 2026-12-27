@@ -23,20 +23,21 @@ install(){
   fi
   now=$(ls -d "$home"/v*/bin/ollama 2>/dev/null | tail -n 1); [ -n "$now" ] && ln -sf "$now" /usr/local/bin/ollama
 }
-load(){   # the first model goes onto the GPU by itself, so the first message does not wait for it
+load(){   # the first model answers a word here, so your first message does not wait: loading and the first answer take minutes
   [ "$1" = "$first" ] || return 0
-  jq -cn --arg m "$1" '{model:$m}' | curl -sf -m 900 -d @- http://127.0.0.1:11434/api/generate >/dev/null && say "$1 is loaded on the GPU"
+  jq -cn --arg m "$1" '{model:$m,prompt:"Hello",stream:false,options:{num_predict:32}}' | curl -sf -m 900 -d @- http://127.0.0.1:11434/api/generate >/dev/null && say "$1 is ready to chat"
 }
+far(){ tr '\r' '\n' </tmp/pull.log | grep -aoE '[0-9.]+ [KMG]?B/ *[0-9.]+ [KMG]?B +[0-9.]+ [KMG]?B/s +[0-9hms]+|verifying' | tail -n 1 | sed -E 's/ +/ /g; s/ ([0-9hms]+)$/, \1 left/; s/verifying/checking the download, a minute or two/' | grep . || echo "starting"; }
 fetch(){
   until install; do sleep 15; done
   OLLAMA_HOST=127.0.0.1:11434 ollama serve >/tmp/ollama.log 2>&1 &
   until ollama list >/dev/null 2>&1; do sleep 1; done
   for m in $MODEL; do
-    ollama show "$m" >/dev/null 2>&1 && { say "$m is on this volume already"; load "$m"; continue; }
+    ollama show "$m" >/dev/null 2>&1 && { say "$m is on this volume already and loads onto the GPU now"; load "$m"; continue; }
     for try in 1 2 3 4 5; do
       say "downloading $m"; ollama pull "$m" >/tmp/pull.log 2>&1 & p=$!
-      while kill -0 $p 2>/dev/null; do sleep 10; say "$m: $(du -sh "$OLLAMA_MODELS" | cut -f1) on the volume"; done
-      wait $p && { say "$m is downloaded: pick it at the top of the chat"; load "$m"; break; }
+      while kill -0 $p 2>/dev/null; do sleep 10; say "$m: $(far)"; done
+      wait $p && { say "$m is downloaded and loads onto the GPU now"; load "$m"; break; }
       say "$m did not download, try $try of 5: $(tr '\r' '\n' </tmp/pull.log | tail -n 1)"; sleep 5
     done
   done
