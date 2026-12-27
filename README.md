@@ -1,15 +1,19 @@
-# RunPod templates that open on your own sign-in
+# RunPod templates that are ready when you open them
 
-Two public [RunPod](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates) templates for open-source AI apps. Each runs the project's own image, unchanged. The start command here adds one thing: **your administrator account is made before anyone else can open the page.**
-
-A fresh Open WebUI, and a fresh InvokeAI 7, hand the administrator account to whoever opens the page first. On your own computer that is you. On a rented machine the page has a public address, so it can be anyone. These templates first run the app where only the container can reach it, make your account, check that it signs in, and only then open the page. If that fails, the page stays closed.
+Four public [RunPod](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates) templates for open-source AI apps. Each runs the app's own image, or RunPod's, unchanged. The start commands here take away what usually stands between renting a GPU and using it: an open administrator account, or a ComfyUI without its models.
 
 | Template | What you get | Order page |
 |---|---|---|
 | **[Open WebUI with Ollama](open-webui)** | A private chat page. Load any open model by its name. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#open-webui) |
 | **[InvokeAI 7](invokeai)** | InvokeAI's canvas and workflows, signed in as you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#invokeai) |
+| **[ComfyUI with Wan 2.2](comfyui-with-models)** | Text to video and image to video, with the models downloaded for you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#wan-2-2-comfyui) |
+| **[ComfyUI with Z-Image Turbo](comfyui-with-models)** | Text to image in 8 steps, with the model downloaded for you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#z-image-turbo-comfyui) |
 
-Setups for ComfyUI, vLLM, AI Toolkit, PyTorch and single models are on [the same page](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates), with today's price of each card.
+**Your account is made first.** A fresh Open WebUI, and a fresh InvokeAI 7, hand the administrator account to whoever opens the page first. On your own computer that is you. On a rented machine the page has a public address, so it can be anyone. These two templates first run the app where only the container can reach it, make your account, check that it signs in, and only then open the page. If that fails, the page stays closed.
+
+**Your models are there first.** ComfyUI on a rented machine opens with its workflows and without the models. The ComfyUI templates download them, show how far they are, and then open ComfyUI. [Make one for your own models](comfyui-with-models#make-one-for-your-own-models) with three settings.
+
+Plain ComfyUI, vLLM, AI Toolkit, PyTorch and single language models are on [the same page](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates), with today's price of each card.
 
 Some of the links are from our partners. We might earn a commission if you click one.
 
@@ -33,10 +37,12 @@ docker run --gpus all -p 8080:8080 -v openwebui:/workspace \
 
 **`invokeai/first_admin.py`** does step 3 for InvokeAI, through InvokeAI's own setup call.
 
-A later start finds the account on the volume and goes straight to the page.
+**`comfyui-with-models/start.sh`** downloads the files in `FILES` to the volume, serves a progress page meanwhile, puts the workflows in ComfyUI's list, and hands over to the start script of RunPod's image.
+
+A later start finds the account and the models on the volume and goes straight to the page.
 
 ## Something wrong?
 
 [Open an issue](https://github.com/founden-bot/runpod-templates/issues) with the lines of the Pod's log that start with `[setup]`. Leave out your password.
 
-Kept by [FastGPU](https://fastgpu.co/?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates), which compares GPU cloud prices. Not made or endorsed by RunPod, or by the Open WebUI, Ollama or InvokeAI projects. MIT licence for the files here; the apps keep their own.
+Kept by [FastGPU](https://fastgpu.co/?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates), which compares GPU cloud prices. Not made or endorsed by RunPod, or by the Open WebUI, Ollama, InvokeAI or ComfyUI projects. MIT licence for the files here; the apps keep their own.
