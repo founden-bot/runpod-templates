@@ -2,7 +2,7 @@
 
 Qwen3.8 Flash Next has 125 billion parameters and about 6 billion of them work on each word. [Basalt](https://github.com/jesdga95/basalt) keeps the parts it uses most on the card and the rest in the machine's memory, so one 32 GB card is enough. This template installs Basalt's own Linux release, v0.11.0, unchanged and checked against the project's checksums, on NVIDIA's CUDA 13 image, and downloads the model for you.
 
-Basalt runs only on NVIDIA's Blackwell cards: RTX 50, RTX PRO Blackwell, B200 and B300.
+Basalt runs only on NVIDIA's RTX 50 and RTX PRO Blackwell cards, not on a B200, a B300 or an older card.
 
 A rented machine has a public address, so Basalt starts behind an API key. Without the key it answers nothing but its lock screen and whether it is up. The whole start command is in the template for you to read.
 
