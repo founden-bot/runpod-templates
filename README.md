@@ -5,7 +5,7 @@ Six public [RunPod](https://fastgpu.co/one-click-gpu-setups?utm_source=github&ut
 | Template | What you get | Order page |
 |---|---|---|
 | **[Open WebUI with Ollama](open-webui)** | A private chat page. Load any open model by its name. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#open-webui) |
-| **[Basalt with Qwen4 35B](basalt)** | A fast chat page and API on NVIDIA's Blackwell cards, behind your own key. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#basalt) |
+| **[Basalt with Qwen4 35B](basalt)** | A fast chat page and API on NVIDIA's RTX 50 and RTX PRO Blackwell cards, behind your own key. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#basalt) |
 | **[Qwen3.8 Flash Next](basalt)** | A 125-billion-parameter model on one 32 GB card, with the same chat page, API and key. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#qwen3-8-flash-next-4bit) |
 | **[InvokeAI 7](invokeai)** | InvokeAI's canvas and workflows, signed in as you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#invokeai) |
 | **[ComfyUI with Wan 2.2](comfyui-with-models)** | Text to video and image to video, with the models downloaded for you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#wan-2-2-comfyui) |
@@ -38,7 +38,7 @@ docker run --gpus all -p 8080:8080 -v openwebui:/workspace \
 4. Opens the page. Nobody else can sign up.
 
 **`basalt/start.sh`**
-1. Stops with a plain message when the card is not a Blackwell one, or its driver is too old for Basalt.
+1. Stops with a plain message when the card is not an RTX 50 or RTX PRO Blackwell one, or its driver is too old for Basalt.
 2. Takes your `API_KEY`, or makes one and keeps it on the volume.
 3. Installs Basalt's own release and checks it against the project's checksums.
 4. Downloads `MODEL` to the machine's own disk (or `BIG_MODEL`, on a card with 90 GB or more), with a progress page on the port meanwhile, and starts Basalt behind the key. The page says how long is left, and when the host is too slow to wait for.
