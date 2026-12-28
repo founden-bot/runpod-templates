@@ -3,6 +3,7 @@
 #
 #   MODEL     <Hugging Face maker>/<repository>/<file>.basalt
 #   BIG_MODEL a fuller file of the same model, used instead of MODEL on a card with 90 GB or more; empty for none
+#   BIG_RAM   how many GB of memory (RAM) the machine must have too before BIG_MODEL is used; 0 when the card alone is enough
 #   API_KEY   a key of your own, 16 characters or more, or auto: one is made and written in this log at every start
 #   CONTEXT   tokens one conversation can hold        PARALLEL   requests answered at the same moment
 say(){ echo "[setup] $*"; }
@@ -15,12 +16,14 @@ app=/opt/basalt home=/workspace/basalt
 models=/opt/models
 MODEL=${MODEL:-jesdga/Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt}
 vram=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -n 1)
-[ -n "$BIG_MODEL" ] && [ "${vram:-0}" -ge 90000 ] 2>/dev/null && MODEL=$BIG_MODEL
+ram=$(cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory/memory.limit_in_bytes 2>/dev/null | head -n 1)
+case $ram in ''|*[!0-9]*) ram=$(awk '/MemTotal/{printf "%.0f", $2 * 1024}' /proc/meminfo);; esac   # no limit of its own: all of the computer's
+[ -n "$BIG_MODEL" ] && [ "${vram:-0}" -ge 90000 ] 2>/dev/null && [ $((ram / 1000000000)) -ge "${BIG_RAM:-0}" ] && MODEL=$BIG_MODEL
 export MODEL CONTEXT=${CONTEXT:-131072} PARALLEL=${PARALLEL:-4} home models
 
 card=$(nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv,noheader 2>/dev/null | head -n 1)
-say "this machine: ${card:-no NVIDIA card}"
-case $card in *", 12."*) ;; *) stop "Basalt runs only on NVIDIA's Blackwell cards (RTX 50, RTX PRO Blackwell, B200, B300). Terminate this Pod and choose one of those.";; esac
+say "this machine: ${card:-no NVIDIA card}, $((ram / 1000000000)) GB of memory"
+case $card in *", 12."*) ;; *) stop "Basalt runs only on the RTX 50 and RTX PRO Blackwell cards, not on a B200, a B300 or an older card. Terminate this Pod and choose one of those.";; esac
 driver=${card##*, }; [ "${driver%%.*}" -ge 580 ] 2>/dev/null || stop "Basalt needs NVIDIA driver 580 or newer, and this host has $driver. Terminate this Pod and deploy again, choosing CUDA 13 under the filters."
 
 umask 077; mkdir -p "$home" "$models"; key=$home/api-key
@@ -74,7 +77,7 @@ def line():
     left = (total - has) / speed / 60 if speed > 0 else 0
     if t1 - seen[0][0] < 30 or not left: return text
     text += f", about {left:.0f} minute{'' if round(left) == 1 else 's'} to go"
-    # Hosts differ thirtyfold: of the fourteen we rented, three needed more than an hour for what the others did in minutes.
+    # Hosts differ thirtyfold: of the first fifteen we rented, three needed more than an hour for what the others did in minutes.
     return text + (f". This host has a slow connection ({speed / 1e6:.0f} MB a second): terminating it and renting another is quicker" if left > 25 else "")
 class Page(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
