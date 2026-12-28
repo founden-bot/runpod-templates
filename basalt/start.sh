@@ -2,6 +2,7 @@
 # server only starts behind a key (a rented machine has a public address), and port 8080 shows how far the model is until then.
 #
 #   MODEL     <Hugging Face maker>/<repository>/<file>.basalt
+#   BIG_MODEL a fuller file of the same model, used instead of MODEL on a card with 90 GB or more; empty for none
 #   API_KEY   a key of your own, 16 characters or more, or auto: one is made and written in this log at every start
 #   CONTEXT   tokens one conversation can hold        PARALLEL   requests answered at the same moment
 say(){ echo "[setup] $*"; }
@@ -13,6 +14,8 @@ app=/opt/basalt home=/workspace/basalt
 # microseconds instead of 43 when we measured both, and answers came at half the speed. It is downloaded again after a stop.
 models=/opt/models
 MODEL=${MODEL:-jesdga/Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt}
+vram=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -n 1)
+[ -n "$BIG_MODEL" ] && [ "${vram:-0}" -ge 90000 ] 2>/dev/null && MODEL=$BIG_MODEL
 export MODEL CONTEXT=${CONTEXT:-131072} PARALLEL=${PARALLEL:-4} home models
 
 card=$(nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv,noheader 2>/dev/null | head -n 1)
@@ -43,7 +46,9 @@ install(){
   mkdir -p $app; tar xzf "$file" --strip-components=1 -C $app; cd $app
   UV_PYTHON=/usr/bin/python3 UV_PYTHON_DOWNLOADS=never uv sync --frozen -q
 }
+(sleep 150; [ -e /tmp/installed ] || say "still installing: this host has a slow connection, so terminating it and renting another is quicker") &
 [ -x $app/.venv/bin/python ] || (install) || stop "Basalt $version could not be installed, the lines above say why: restart the Pod to try again"
+touch /tmp/installed
 
 cat >/tmp/fetch.py <<'PY'
 import http.server, json, os, re, subprocess, threading, time, urllib.request
@@ -62,8 +67,15 @@ def got():
     for where, _, names in os.walk(models):
         size += sum(os.stat(f"{where}/{n}").st_blocks * 512 for n in names if n.endswith(".incomplete") and os.path.exists(f"{where}/{n}"))
     return min(size, total)
+seen = []
 def line():
-    return f"{got() / 1e9:.0f} of {total / 1e9:.0f} GB downloaded"
+    seen.append((time.time(), got())); (t0, had), (t1, has) = seen[max(0, len(seen) - 30)], seen[-1]
+    text, speed = f"{has / 1e9:.0f} of {total / 1e9:.0f} GB downloaded", (has - had) / max(t1 - t0, 1)
+    left = (total - has) / speed / 60 if speed > 0 else 0
+    if t1 - seen[0][0] < 30 or not left: return text
+    text += f", about {left:.0f} minute{'' if round(left) == 1 else 's'} to go"
+    # Hosts differ thirtyfold: of the fourteen we rented, three needed more than an hour for what the others did in minutes.
+    return text + (f". This host has a slow connection ({speed / 1e6:.0f} MB a second): terminating it and renting another is quicker" if left > 25 else "")
 class Page(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         body = f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><meta http-equiv=refresh content=5><title>Basalt is starting</title>
