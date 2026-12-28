@@ -1,12 +1,12 @@
 # Basalt with Qwen4 35B, behind your own key
 
-[Basalt](https://github.com/jesdga95/basalt) runs open language models on NVIDIA's Blackwell cards, and only on those: RTX 50, RTX PRO Blackwell, B200 and B300. The project offers no ready-made container image. This template installs its own Linux release, v0.11.0, unchanged and checked against the project's checksums, on NVIDIA's CUDA 13 image.
+[Basalt](https://github.com/jesdga95/basalt) runs open language models on NVIDIA's RTX 50 and RTX PRO Blackwell cards, and only on those. The B200 and B300 are Blackwell too, but of a different kind that it does not run on. The project offers no ready-made container image. This template installs its own Linux release, v0.11.0, unchanged and checked against the project's checksums, on NVIDIA's CUDA 13 image.
 
 A rented machine has a public address, so Basalt starts behind an API key. Without the key it answers nothing but its lock screen and whether it is up. The whole start command is in the template for you to read.
 
 ## Start
 
-1. Choose a Blackwell card. The RTX PRO 4000 (24 GB) is enough for the model it starts with. On any other card Basalt cannot run, and the Pod's log says so.
+1. Choose an RTX 50 or RTX PRO Blackwell card. The RTX PRO 4000 (24 GB) is enough for the model it starts with. On any other card Basalt cannot run, and the Pod's log says so.
 2. Press **Set overrides** on the deploy page and set `API_KEY` to a key of your own, 16 characters or more. Left on `auto`, the template makes one and writes it in the Pod's log at every start.
 3. Deploy. In our tests Basalt was ready 1.5 to 3 minutes after renting. Until then port 8080 shows how far the download is.
 4. Open **Connect > HTTP Service 8080** and paste the key. The speech bubble at the top right opens the chat.
