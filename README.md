@@ -1,12 +1,13 @@
 # RunPod templates that are ready when you open them
 
-Six public [RunPod](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates) templates for open-source AI apps. Each runs the app's own image, or RunPod's, unchanged. The start commands here take away what usually stands between renting a GPU and using it: an open administrator account, or a ComfyUI without its models.
+Seven public [RunPod](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates) templates for open-source AI apps. Each runs the app's own image, or RunPod's, unchanged. The start commands here take away what usually stands between renting a GPU and using it: an open administrator account, or a ComfyUI without its models.
 
 | Template | What you get | Order page |
 |---|---|---|
 | **[Open WebUI with Ollama](open-webui)** | A private chat page. Load any open model by its name. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#open-webui) |
 | **[Basalt with Qwen4 35B](basalt)** | A fast chat page and API on NVIDIA's RTX 50 and RTX PRO Blackwell cards, behind your own key. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#basalt) |
 | **[Qwen3.8 Flash Next](basalt)** | A 125-billion-parameter model on one 32 GB card, with the same chat page, API and key. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#qwen3-8-flash-next-4bit) |
+| **[DeepSeek V4.1 Flash](basalt)** | A 763-billion-parameter model on one RTX PRO 6000 and the memory beside it, with the same chat page, API and key. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#deepseek-v4-1-flash-one-card) |
 | **[InvokeAI 7](invokeai)** | InvokeAI's canvas and workflows, signed in as you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#invokeai) |
 | **[ComfyUI with Wan 2.2](comfyui-with-models)** | Text to video and image to video, with the models downloaded for you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#wan-2-2-comfyui) |
 | **[ComfyUI with Z-Image Turbo](comfyui-with-models)** | Text to image in 8 steps, with the model downloaded for you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#z-image-turbo-comfyui) |
@@ -38,10 +39,10 @@ docker run --gpus all -p 8080:8080 -v openwebui:/workspace \
 4. Opens the page. Nobody else can sign up.
 
 **`basalt/start.sh`**
-1. Stops with a plain message when the card is not an RTX 50 or RTX PRO Blackwell one, or its driver is too old for Basalt.
+1. Stops with a plain message, before anything is downloaded, when the card is not an RTX 50 or RTX PRO Blackwell one, its driver is too old for Basalt, or the machine is too small for the model (`NEEDS`, in GB of card and memory together).
 2. Takes your `API_KEY`, or makes one and keeps it on the volume.
 3. Installs Basalt's own release and checks it against the project's checksums.
-4. Downloads `MODEL` to the machine's own disk (or `BIG_MODEL`, on a card with 90 GB or more), with a progress page on the port meanwhile, and starts Basalt behind the key. The page says how long is left, and when the host is too slow to wait for.
+4. Downloads `MODEL` to the machine's own disk (or `BIG_MODEL`, on a card with 90 GB or more, or on a machine with the memory `BIG_RAM` names), with a progress page on the port meanwhile, and starts Basalt behind the key. The page says how long is left, and when the host is too slow to wait for.
 
 **`invokeai/first_admin.py`** does step 3 for InvokeAI, through InvokeAI's own setup call.
 
