@@ -1,10 +1,11 @@
 # RunPod templates that are ready when you open them
 
-Four public [RunPod](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates) templates for open-source AI apps. Each runs the app's own image, or RunPod's, unchanged. The start commands here take away what usually stands between renting a GPU and using it: an open administrator account, or a ComfyUI without its models.
+Five public [RunPod](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates) templates for open-source AI apps. Each runs the app's own image, or RunPod's, unchanged. The start commands here take away what usually stands between renting a GPU and using it: an open administrator account, or a ComfyUI without its models.
 
 | Template | What you get | Order page |
 |---|---|---|
 | **[Open WebUI with Ollama](open-webui)** | A private chat page. Load any open model by its name. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#open-webui) |
+| **[Basalt with Qwen4 35B](basalt)** | A fast chat page and API on NVIDIA's Blackwell cards, behind your own key. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#basalt) |
 | **[InvokeAI 7](invokeai)** | InvokeAI's canvas and workflows, signed in as you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#invokeai) |
 | **[ComfyUI with Wan 2.2](comfyui-with-models)** | Text to video and image to video, with the models downloaded for you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#wan-2-2-comfyui) |
 | **[ComfyUI with Z-Image Turbo](comfyui-with-models)** | Text to image in 8 steps, with the model downloaded for you. | [Start on the cheapest free card](https://fastgpu.co/one-click-gpu-setups?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates#z-image-turbo-comfyui) |
@@ -35,6 +36,12 @@ docker run --gpus all -p 8080:8080 -v openwebui:/workspace \
 3. On the first start, runs Open WebUI on `127.0.0.1`, makes the administrator, signs in with it to be sure, and stops it again.
 4. Opens the page. Nobody else can sign up.
 
+**`basalt/start.sh`**
+1. Stops with a plain message when the card is not a Blackwell one, or its driver is too old for Basalt.
+2. Takes your `API_KEY`, or makes one and keeps it on the volume.
+3. Installs Basalt's own release and checks it against the project's checksums.
+4. Downloads `MODEL` to the machine's own disk, with a progress page on the port meanwhile, and starts Basalt behind the key.
+
 **`invokeai/first_admin.py`** does step 3 for InvokeAI, through InvokeAI's own setup call.
 
 **`comfyui-with-models/start.sh`** downloads the files in `FILES` to the volume, serves a progress page meanwhile, puts the workflows in ComfyUI's list, and hands over to the start script of RunPod's image.
@@ -43,6 +50,6 @@ A later start finds the account and the models on the volume and goes straight t
 
 ## Something wrong?
 
-[Open an issue](https://github.com/founden-bot/runpod-templates/issues) with the lines of the Pod's log that start with `[setup]`. Leave out your password.
+[Open an issue](https://github.com/founden-bot/runpod-templates/issues) with the lines of the Pod's log that start with `[setup]`. Leave out your password or key.
 
-Kept by [FastGPU](https://fastgpu.co/?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates), which compares GPU cloud prices. Not made or endorsed by RunPod, or by the Open WebUI, Ollama, InvokeAI or ComfyUI projects. MIT licence for the files here; the apps keep their own.
+Kept by [FastGPU](https://fastgpu.co/?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates), which compares GPU cloud prices. Not made or endorsed by RunPod, or by the Open WebUI, Ollama, InvokeAI, ComfyUI or Basalt projects. MIT licence for the files here; the apps keep their own.
