@@ -4,6 +4,7 @@
 #   MODEL     <Hugging Face maker>/<repository>/<file>.basalt
 #   BIG_MODEL a fuller file of the same model, used instead of MODEL on a card with 90 GB or more; empty for none
 #   BIG_RAM   how many GB of memory (RAM) the machine must have too before BIG_MODEL is used; 0 when the card alone is enough
+#   NEEDS     how many GB the card and the memory must have together to hold MODEL; 0 leaves it to you
 #   API_KEY   a key of your own, 16 characters or more, or auto: one is made and written in this log at every start
 #   CONTEXT   tokens one conversation can hold        PARALLEL   requests answered at the same moment
 say(){ echo "[setup] $*"; }
@@ -25,6 +26,9 @@ card=$(nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv,nohea
 say "this machine: ${card:-no NVIDIA card}, $((ram / 1000000000)) GB of memory"
 case $card in *", 12."*) ;; *) stop "Basalt runs only on the RTX 50 and RTX PRO Blackwell cards, not on a B200, a B300 or an older card. Terminate this Pod and choose one of those.";; esac
 driver=${card##*, }; [ "${driver%%.*}" -ge 580 ] 2>/dev/null || stop "Basalt needs NVIDIA driver 580 or newer, and this host has $driver. Terminate this Pod and deploy again, choosing CUDA 13 under the filters."
+
+all=$((${vram:-0} / 954 + ram / 1000000000))
+[ "$all" -ge "${NEEDS:-0}" ] || stop "This model needs $NEEDS GB on the card and in memory together, and this machine has $all. Terminate this Pod and choose a machine with more."
 
 umask 077; mkdir -p "$home" "$models"; key=$home/api-key
 given=${API_KEY:-auto}; unset API_KEY
@@ -76,7 +80,7 @@ def line():
     text, speed = f"{has / 1e9:.0f} of {total / 1e9:.0f} GB downloaded", (has - had) / max(t1 - t0, 1)
     left = (total - has) / speed / 60 if speed > 0 else 0
     if t1 - seen[0][0] < 30 or not left: return text
-    text += f", about {left:.0f} minute{'' if round(left) == 1 else 's'} to go"
+    text += f", about {left:.0f} minute{'' if round(left) == 1 else 's'} to go" if left > 0.9 else ", less than a minute to go"
     # Hosts differ thirtyfold: of the first fifteen we rented, three needed more than an hour for what the others did in minutes.
     return text + (f". This host has a slow connection ({speed / 1e6:.0f} MB a second): terminating it and renting another is quicker" if left > 25 else "")
 class Page(http.server.BaseHTTPRequestHandler):
@@ -98,6 +102,8 @@ for attempt in range(6):
     if not here(): print("[setup] the download stopped, trying again:", open("/tmp/hf.log").read()[-300:], flush=True); time.sleep(5)
 if not here(): raise SystemExit("[setup] the model did not download: restart the Pod, it goes on where it stopped")
 print(f"[setup] {name} is here after {time.time() - began:.0f} seconds", flush=True)
+# What the download left in the computer's memory goes, so that Basalt finds that memory free for the model.
+file = os.open(pack, os.O_RDONLY); os.fdatasync(file); os.posix_fadvise(file, 0, 0, os.POSIX_FADV_DONTNEED); os.close(file)
 
 # The settings Basalt's own guides use. Yours stay as you change them, until MODEL names another file.
 config = f"{home}/basalt_config.json"
