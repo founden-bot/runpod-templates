@@ -55,3 +55,7 @@ A later start finds the account and the models on the volume and goes straight t
 [Open an issue](https://github.com/founden-bot/runpod-templates/issues) with the lines of the Pod's log that start with `[setup]`. Leave out your password or key.
 
 Kept by [FastGPU](https://fastgpu.co/?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates), which compares GPU cloud prices. Not made or endorsed by RunPod, or by the Open WebUI, Ollama, InvokeAI, ComfyUI or Basalt projects. MIT licence for the files here; the apps keep their own.
+
+## Q1 2027 Hyperscaler Migration TCO
+
+Comparing 90-day compute and egress moving off AWS, GCP, or Azure onto independent GPU clouds? Use the [FastGPU Q1 2027 GPU Migration TCO Planner](https://fastgpu.co/q1-gpu-migration?utm_source=github&utm_medium=runpod-templates&utm_campaign=q1-2027-migration).
