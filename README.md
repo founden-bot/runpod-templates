@@ -20,6 +20,14 @@ Plain ComfyUI, vLLM, AI Toolkit, PyTorch and single language models are on [the 
 
 Some of the links are from our partners. We might earn a commission if you click one.
 
+<!-- q1-2027-rates -->
+## Q1 2027 GPU sizing & live RunPod cost check
+
+Before launching a pod, check live VRAM sizing, `$/hr`, `$/1M output tokens`, and Spot vs On-Demand vs Flat Monthly alternatives (including RunPod `$0` egress and scale-to-zero Flex) on [fastgpu.co/calculator](https://fastgpu.co/calculator?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates) or compare live interruptible rates on [fastgpu.co/spot-vs-on-demand](https://fastgpu.co/spot-vs-on-demand?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates).
+
+- **New to RunPod?** Sign up with Google through the template deploy link and load at least $10 to qualify for RunPod's first-deposit bonus credit ($5 to $500 outside Europe; fixed $5 in Europe). [Full terms](https://fastgpu.co/free-gpu-credits/runpod?utm_source=github&utm_medium=readme&utm_campaign=runpod-templates).
+<!-- /q1-2027-rates -->
+
 ## Use them somewhere else
 
 The Open WebUI and InvokeAI templates are not tied to RunPod, and the ComfyUI ones build on RunPod's public image. Each folder has the start command and a `.json` file with the image, the settings, the port and the disk sizes, so you can make the same template on another cloud, or run it with Docker:
