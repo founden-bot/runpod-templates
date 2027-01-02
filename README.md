@@ -67,3 +67,17 @@ Kept by [FastGPU](https://fastgpu.co/?utm_source=github&utm_medium=readme&utm_ca
 ## Q1 2027 Hyperscaler Migration TCO
 
 Comparing 90-day compute and egress moving off AWS, GCP, or Azure onto independent GPU clouds? Use the [FastGPU Q1 2027 GPU Migration TCO Planner](https://fastgpu.co/q1-gpu-migration?utm_source=github&utm_medium=runpod-templates&utm_campaign=q1-2027-migration).
+
+<!-- vram-benchmark-2027 -->
+## Jan 2027 Live RunPod GPU Rates & $/GB-VRAM/hr Comparison
+
+Compare live RunPod hourly rates side-by-side against 68 other GPU clouds ([full $/GB-VRAM/hr benchmark](https://github.com/founden-bot/fastgpu-cloud-gpu-prices/tree/main/vram-benchmark) | [Open in Colab](https://colab.research.google.com/github/founden-bot/fastgpu-cloud-gpu-prices/blob/main/notebooks/2027_vram_price_and_h100_a100_4090_picker.ipynb)):
+
+- **H100 PCIe (80 GB):** [$1.99/hr on RunPod](https://fastgpu.co/providers/runpod/h100-pcie?utm_source=github&utm_medium=runpod-templates&utm_campaign=vram-price-2027) ($0.0249/GB-VRAM/hr, lowest live on-demand rate across major clouds)
+- **RTX 4090 (24 GB):** [$0.34/hr on RunPod](https://fastgpu.co/providers/runpod/rtx-4090?utm_source=github&utm_medium=runpod-templates&utm_campaign=vram-price-2027) ($0.0142/GB-VRAM/hr, per-second billing, $0 egress on native volumes)
+- **RTX 5090 (32 GB):** [$0.69/hr on RunPod](https://fastgpu.co/providers/runpod/rtx-5090?utm_source=github&utm_medium=runpod-templates&utm_campaign=vram-price-2027) ($0.0216/GB-VRAM/hr)
+- **A100 80GB:** [$1.39/hr on RunPod](https://fastgpu.co/providers/runpod/a100-80gb?utm_source=github&utm_medium=runpod-templates&utm_campaign=vram-price-2027) ($0.0174/GB-VRAM/hr)
+- **H100 SXM (80 GB):** [$2.69/hr on RunPod](https://fastgpu.co/providers/runpod/h100-sxm?utm_source=github&utm_medium=runpod-templates&utm_campaign=vram-price-2027) ($0.0336/GB-VRAM/hr)
+
+New RunPod accounts signing up via Google and funding $10 unlock a $10 starter bonus. Some of the links are from our partners. We might earn a commission if you click one.
+<!-- /vram-benchmark-2027 -->
